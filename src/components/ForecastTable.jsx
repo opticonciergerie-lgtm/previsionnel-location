@@ -115,12 +115,13 @@ export default function ForecastTable({ forecast, property, zoneName, unlocked, 
     const finalY    = doc.lastAutoTable.finalY + 8
     const pct       = conciergerieRate ?? 20
     const netRevPDF = Math.round(totalRevenue * 0.84 * (1 - pct / 100))
-    const fraisPDF  = totalRevenue - netRevPDF
+    const fraisPlateformes  = Math.round(totalRevenue * 0.16)
+    const fraisConciergerie = totalRevenue - fraisPlateformes - netRevPDF
 
     doc.setFillColor(224, 247, 248)
-    doc.roundedRect(margin, finalY, pageWidth - margin * 2, 54, 3, 3, 'F')
+    doc.roundedRect(margin, finalY, pageWidth - margin * 2, 62, 3, 3, 'F')
     doc.setDrawColor(...TEAL)
-    doc.roundedRect(margin, finalY, pageWidth - margin * 2, 54, 3, 3, 'S')
+    doc.roundedRect(margin, finalY, pageWidth - margin * 2, 62, 3, 3, 'S')
 
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(11)
@@ -153,8 +154,9 @@ export default function ForecastTable({ forecast, property, zoneName, unlocked, 
 
     // col droite : financier
     drawRight('CA brut estime :',                   fmtEur(totalRevenue), finalY + 20)
-    drawRight(`Frais location (~16% + ${pct}%) :`,  fmtEur(fraisPDF),     finalY + 30)
-    drawRight('Resultat net estime :',              fmtEur(netRevPDF),    finalY + 40, true, TEAL)
+    drawRight('Frais plateformes (~16%) :',         fmtEur(fraisPlateformes),  finalY + 30)
+    drawRight(`Frais conciergerie (${pct}%) :`,     fmtEur(fraisConciergerie), finalY + 40)
+    drawRight('Resultat net estime :',              fmtEur(netRevPDF),         finalY + 52, true, TEAL)
 
     // ── Pied de page ──
     doc.setFont('helvetica', 'italic')
